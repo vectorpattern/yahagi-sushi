@@ -515,7 +515,7 @@
             </div>
             <div class="calendar-grid" id="calendarGrid" role="grid"></div>
             <p class="calendar-legend">○ 受付可能　× 受付不可</p>
-            <p class="selected-date" id="selectedDateLabel" aria-live="polite">ただいまご予約を承れる日程がございません。日程が決まりましたら、こちらで受付を再開いたします。</p>
+            <p class="selected-date" id="selectedDateLabel" aria-live="polite">12月15日のご予約を受付しております。日付を選択してください。</p>
           </div>
           <input type="hidden" id="date" name="date" required>
 
@@ -533,7 +533,7 @@
 
 
           <div class="time-options" id="timeOptions" aria-live="polite">
-            <p id="timeMessage">受付日程が決まり次第、時間をお選びいただけます。</p>
+            <p id="timeMessage">先に受付可能日を選択してください。</p>
           </div>
 
         </div>
@@ -705,7 +705,7 @@
     const complete =
       document.getElementById("complete");
 
-    const availableDates = new Set();
+    const availableDates = new Set(["2026-12-15"]);
     const calendarGrid = document.getElementById("calendarGrid");
     const calendarMonth = document.getElementById("calendarMonth");
     const selectedDateInput = document.getElementById("date");
@@ -773,7 +773,7 @@
         return;
       }
 
-      ["16:30", "16:45", "17:00", "17:15", "17:30"].forEach((value, index) => {
+      ["16:30", "17:00", "17:30", "18:00"].forEach((value) => {
         const [hours, mins] = value.split(":");
         const wrapper = document.createElement("div");
         const input = document.createElement("input");
